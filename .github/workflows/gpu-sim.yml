@@ -67,5 +67,6 @@ jobs:
       - name: Verify oxide and NVRTC sepia parity tests ran
         shell: bash
         run: |
-          grep -Fxq 'test cuda::color::misc::tests::sepia_from_rgb_u8_bit_exact ... ok' "$RUNNER_TEMP/sepia.log"
-          grep -Fxq 'test cuda::color::misc::tests::sepia_from_rgb_u8_nvrtc_fallback_bit_exact ... ok' "$RUNNER_TEMP/sepia.log"
+          grep -Fq 'test cuda::color::misc::tests::sepia_from_rgb_u8_bit_exact ...' "$RUNNER_TEMP/sepia.log"
+          grep -Fq 'test cuda::color::misc::tests::sepia_from_rgb_u8_nvrtc_fallback_bit_exact ...' "$RUNNER_TEMP/sepia.log"
+          grep -Fq 'test result: ok. 5 passed; 0 failed;' "$RUNNER_TEMP/sepia.log"
