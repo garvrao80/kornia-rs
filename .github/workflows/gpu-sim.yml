@@ -34,7 +34,7 @@ jobs:
         with:
           # Builds third-party code (the cuda-oxide backend) and never pushes.
           persist-credentials: false
-          ref: 21ce03042cbe19ef22731975e4b3ccd7fd89715b
+          ref: 64062cb025f8515e3149dedd1d4eb09a58f66310
 
       # Same pin as rust_lint.yml `cuda-feature-check`.
       - uses: dtolnay/rust-toolchain@ebb3d1676050bfd0971c36c1e215b5751473994d # 1.96.0
@@ -51,7 +51,7 @@ jobs:
       - uses: ./.github/actions/cuda-oxide-ptx
 
       - name: Verify exact PR commit
-        run: test "$(git rev-parse HEAD)" = 21ce03042cbe19ef22731975e4b3ccd7fd89715b
+        run: test "$(git rev-parse HEAD)" = 64062cb025f8515e3149dedd1d4eb09a58f66310
 
       - name: Build tests
         run: cargo test --release --locked --no-run --lib $CRATES --features $FEATURES
